@@ -1,0 +1,191 @@
+.tileWrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  overflow: hidden;
+  transition: all 0.2s ease;
+  user-select: none;
+  cursor: pointer;
+}
+
+.tileWrapper:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateZ(5px);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+  z-index: 10;
+}
+
+.selected {
+  border: 2px solid var(--accent) !important;
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.5) !important;
+  z-index: 15;
+}
+
+/* Orientation handling */
+.sideBottom {}
+.sideTop { transform: rotate(180deg); }
+.sideLeft { transform: rotate(90deg); }
+.sideRight { transform: rotate(270deg); }
+
+/* Property Tile Specifics */
+.colorBar {
+  height: 25%;
+  width: 100%;
+  border-bottom: 1px solid rgba(0,0,0,0.3);
+  position: relative;
+}
+
+.contentRow {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2px 0;
+  font-size: 0.65rem;
+  text-align: center;
+}
+
+.tileName {
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.70rem;
+  line-height: 1.1;
+  padding: 0 2px;
+}
+
+.tilePrice {
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.tileIcon {
+  font-size: 1.5rem;
+  margin: 2px 0;
+}
+
+/* Corner Tile Specifics */
+.cornerTile {
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.cornerName {
+  font-weight: 900;
+  font-size: 1.2rem;
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+  font-family: var(--font-heading);
+}
+
+.cornerIcon {
+  font-size: 3rem;
+  margin-top: 5px;
+}
+
+.cornerDesc {
+  font-size: 0.6rem;
+  text-align: center;
+  margin-top: 5px;
+  color: var(--text-secondary);
+}
+
+/* Specific Corners Styles */
+.goTile .cornerName { color: var(--success); font-size: 1.5rem; }
+.jailTile .cornerName { color: var(--danger); }
+.fpTile .cornerName { color: var(--primary); }
+.gotoJailTile .cornerName { color: var(--accent); }
+
+/* Player Tokens Area inside tile */
+.tokensContainer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* For non-bottom rotated tiles, un-rotate tokens so they stay upright */
+.sideTop .tokensContainer { transform: translate(-50%, -50%) rotate(-180deg); }
+.sideLeft .tokensContainer { transform: translate(-50%, -50%) rotate(-90deg); }
+.sideRight .tokensContainer { transform: translate(-50%, -50%) rotate(-270deg); }
+
+.token {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+  border: 1px solid rgba(255,255,255,0.5);
+}
+
+/* Houses and Hotels */
+.buildingsContainer {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  z-index: 5;
+}
+
+.house {
+  width: 12px;
+  height: 12px;
+  background-color: var(--success);
+  border: 1px solid rgba(0,0,0,0.5);
+  border-radius: 2px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+.hotel {
+  width: 16px;
+  height: 16px;
+  background-color: var(--danger);
+  border: 1px solid rgba(0,0,0,0.5);
+  border-radius: 2px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+/* Owner banner */
+.ownerBanner {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  z-index: 2;
+}
+
+.mortgagedOverlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--danger);
+  font-weight: 900;
+  font-size: 1.5rem;
+  transform: rotate(-30deg);
+  pointer-events: none;
+  z-index: 10;
+}

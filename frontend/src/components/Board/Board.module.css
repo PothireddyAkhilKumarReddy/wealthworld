@@ -1,0 +1,84 @@
+.boardContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100vh;
+  padding: 2rem;
+  box-sizing: border-box;
+  perspective: 1200px;
+}
+
+.boardInternal {
+  display: grid;
+  background: rgba(255, 255, 255, 0.02);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 50px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  transform: rotateX(15deg) rotateZ(0deg);
+  transition: transform 0.5s ease;
+}
+
+.boardInternal:hover {
+  transform: rotateX(5deg) rotateZ(0deg) scale(1.02);
+}
+
+/* Small Map (7x7 Grid) */
+.gridSmall {
+  grid-template-columns: var(--corner-size) repeat(5, var(--tile-width)) var(--corner-size);
+  grid-template-rows: var(--corner-size) repeat(5, var(--tile-width)) var(--corner-size);
+  --tile-width: 90px;
+  --corner-size: 130px;
+}
+
+/* Big Map (10x10 Grid) */
+.gridBig {
+  grid-template-columns: var(--corner-size) repeat(8, var(--tile-width)) var(--corner-size);
+  grid-template-rows: var(--corner-size) repeat(8, var(--tile-width)) var(--corner-size);
+  --tile-width: 75px;
+  --corner-size: 110px;
+}
+
+.centerArea {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.1) 0%, rgba(0,0,0,0) 70%);
+}
+
+.boardLogo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-heading);
+  text-align: center;
+  color: var(--text-primary);
+  text-shadow: 0 0 20px rgba(139, 92, 246, 0.8);
+}
+
+.boardLogo h1 {
+  font-size: 3rem;
+  margin: 0;
+  letter-spacing: 2px;
+}
+
+.boardLogo p {
+  font-size: 1.2rem;
+  color: var(--secondary);
+  text-transform: uppercase;
+  letter-spacing: 4px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .boardContainer { padding: 1rem; }
+  .gridSmall { --tile-width: 70px; --corner-size: 100px; }
+  .gridBig { --tile-width: 55px; --corner-size: 80px; }
+}
+
+@media (max-width: 768px) {
+  .boardInternal { transform: rotateX(0) scale(0.9); }
+  .gridSmall { --tile-width: 50px; --corner-size: 75px; }
+  .gridBig { --tile-width: 40px; --corner-size: 60px; }
+  .boardLogo h1 { font-size: 2rem; }
+}

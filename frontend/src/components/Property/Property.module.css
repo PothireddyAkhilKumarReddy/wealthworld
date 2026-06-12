@@ -1,0 +1,105 @@
+.card {
+  width: 250px;
+  background: white; /* Traditional white background for properties */
+  color: black;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+  overflow: hidden;
+  border: 1px solid #ddd;
+  font-family: var(--font-body);
+}
+
+.cardHeader {
+  padding: 10px;
+  text-align: center;
+  border-bottom: 2px solid #333;
+}
+
+.title {
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+  margin: 5px 0;
+  color: white;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+}
+
+.content {
+  padding: 15px;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.rentRow {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+
+.rentRow.highlight {
+  font-weight: bold;
+}
+
+.divider {
+  border-top: 1px solid #eee;
+  margin: 10px 0;
+}
+
+.smallPrint {
+  font-size: 0.75rem;
+  color: #666;
+  margin-top: 10px;
+}
+
+/* Modal Specifics */
+.modalActions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* Chance / Chest Card Style */
+.eventCard {
+  width: 300px;
+  padding: 20px;
+  background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+  color: #333;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  text-align: center;
+}
+
+.eventCard.chance {
+  border: 4px solid #F59E0B; /* Orange */
+}
+
+.eventCard.chest {
+  border: 4px solid #3B82F6; /* Blue */
+}
+
+.eventIcon {
+  font-size: 4rem;
+  margin-bottom: 10px;
+}
+
+.eventType {
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  font-weight: 800;
+  color: #666;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+.eventTitle {
+  font-weight: 800;
+  font-size: 1.4rem;
+  margin-bottom: 15px;
+}
+
+.eventDesc {
+  font-size: 1.1rem;
+  line-height: 1.4;
+}

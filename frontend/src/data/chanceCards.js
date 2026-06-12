@@ -1,0 +1,128 @@
+// ============================================
+// WealthWorld — Chance Cards
+// ============================================
+
+const chanceCards = [
+  {
+    id: 'ch_1',
+    title: 'World Tour Bonus!',
+    description: 'Advance to GO and collect 300 WC.',
+    action: 'move_to',
+    value: 0, // GO tile index
+    icon: '🌍',
+  },
+  {
+    id: 'ch_2',
+    title: 'Investment Returns',
+    description: 'Your global investments paid off! Collect 150 WC.',
+    action: 'collect',
+    value: 150,
+    icon: '📈',
+  },
+  {
+    id: 'ch_3',
+    title: 'Emergency Repairs',
+    description: 'Pay 25 WC per house and 100 WC per hotel you own.',
+    action: 'repair',
+    value: { house: 25, hotel: 100 },
+    icon: '🔧',
+  },
+  {
+    id: 'ch_4',
+    title: 'Diplomatic Immunity',
+    description: 'Get Out of Jail Free! Keep this card until used.',
+    action: 'jail_free',
+    value: null,
+    icon: '🛡️',
+  },
+  {
+    id: 'ch_5',
+    title: 'Currency Crash',
+    description: 'Pay 50 WC in emergency fees.',
+    action: 'pay',
+    value: 50,
+    icon: '💸',
+  },
+  {
+    id: 'ch_6',
+    title: 'Go To Jail',
+    description: 'Go directly to Jail. Do not pass GO, do not collect 300 WC.',
+    action: 'go_to_jail',
+    value: null,
+    icon: '🚔',
+  },
+  {
+    id: 'ch_7',
+    title: 'Luxury Dividend',
+    description: 'You won a luxury brand deal! Collect 100 WC.',
+    action: 'collect',
+    value: 100,
+    icon: '💎',
+  },
+  {
+    id: 'ch_8',
+    title: 'Travel Grant',
+    description: 'Advance to the nearest Airport. If unowned, you may buy it.',
+    action: 'move_to_nearest',
+    value: 'airport',
+    icon: '✈️',
+  },
+  {
+    id: 'ch_9',
+    title: 'Tax Refund',
+    description: 'The government refunds you 200 WC!',
+    action: 'collect',
+    value: 200,
+    icon: '🏛️',
+  },
+  {
+    id: 'ch_10',
+    title: 'Move Back',
+    description: 'Move back 3 spaces.',
+    action: 'move_relative',
+    value: -3,
+    icon: '⏪',
+  },
+  {
+    id: 'ch_11',
+    title: 'Birthday Party!',
+    description: 'It\'s your birthday! Collect 50 WC from each player.',
+    action: 'collect_from_all',
+    value: 50,
+    icon: '🎂',
+  },
+  {
+    id: 'ch_12',
+    title: 'Market Boom',
+    description: 'Property values soar! Collect 75 WC.',
+    action: 'collect',
+    value: 75,
+    icon: '🚀',
+  },
+  {
+    id: 'ch_13',
+    title: 'Embassy Fine',
+    description: 'Pay a diplomatic fine of 100 WC.',
+    action: 'pay',
+    value: 100,
+    icon: '⚖️',
+  },
+  {
+    id: 'ch_14',
+    title: 'Crypto Gains',
+    description: 'Your crypto portfolio mooned! Collect 250 WC.',
+    action: 'collect',
+    value: 250,
+    icon: '🪙',
+  },
+  {
+    id: 'ch_15',
+    title: 'Earthquake!',
+    description: 'Pay 40 WC per house and 115 WC per hotel for repairs.',
+    action: 'repair',
+    value: { house: 40, hotel: 115 },
+    icon: '🌋',
+  },
+];
+
+export default chanceCards;

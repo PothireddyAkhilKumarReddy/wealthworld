@@ -1,0 +1,107 @@
+.hudContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* Let clicks pass through to board */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--spacing-lg);
+  z-index: 50;
+}
+
+.hudContainer > * {
+  pointer-events: auto; /* Re-enable clicks for UI elements */
+}
+
+.topBar {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.playersList {
+  display: flex;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.bottomArea {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--spacing-lg);
+}
+
+.logPanel {
+  width: 300px;
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+}
+
+.logHeader {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.logContent {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--spacing-sm) var(--spacing-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  font-size: 0.8rem;
+}
+
+.logEntry {
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.05);
+}
+
+.logEntry.success { border-left: 3px solid var(--success); }
+.logEntry.danger { border-left: 3px solid var(--danger); }
+.logEntry.system { border-left: 3px solid var(--primary); }
+
+.actionArea {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  width: 350px;
+}
+
+.actionBar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  background: rgba(0,0,0,0.5);
+  padding: var(--spacing-md);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.actionButtons {
+  display: flex;
+  gap: var(--spacing-sm);
+  width: 100%;
+}
+
+.actionButtons > * {
+  flex: 1;
+}
+
+@media (max-width: 768px) {
+  .hudContainer { padding: var(--spacing-md); }
+  .bottomArea { flex-direction: column; align-items: stretch; }
+  .logPanel { width: 100%; height: 120px; }
+  .actionArea { width: 100%; }
+}
